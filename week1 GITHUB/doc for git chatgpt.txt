@@ -1,0 +1,326 @@
+GIT AND GITHUB - BEGINNER’S PRACTICAL GUIDE
+
+This guide explains how to use Git and GitHub with Visual Studio Code
+(VS Code). It covers creating a repository, staging and committing
+changes, publishing code, viewing earlier versions, using branches,
+cloning repositories, and deploying a website with Netlify.
+
+1. INITIALIZE A LOCAL GIT REPOSITORY
+
+1.  Open your project folder in VS Code.
+2.  Click the Source Control icon in the Activity Bar.
+3.  Click “Initialize Repository”.
+4.  Git now tracks changes in this project folder.
+
+Note: Initializing a repository creates a local Git repository. It does
+not upload your project to GitHub yet.
+
+2. STAGE FILES AND MAKE YOUR FIRST COMMIT
+
+1.  In the Source Control panel, find the file or files you want to
+    include.
+2.  Click the + (plus) icon beside a file to stage it.
+    -   You can also stage all changes using the + beside the Changes
+        heading.
+3.  Enter a commit message in the message box, such as: Create initial
+    project
+4.  Click “Commit”.
+
+A commit is a saved snapshot of the staged changes. A useful commit
+message briefly explains what you changed.
+
+3. UNDERSTAND FILE STATUS: U, M, A
+
+VS Code displays letters beside files to show their Git status:
+
+U = Untracked A new file that Git has not started tracking.
+
+M = Modified A tracked file that has been changed since the last commit.
+
+A = Added A new file that has been staged and is ready to be committed.
+
+When you click the + beside a changed file, it is staged. For a new
+file, its status changes from U (Untracked) to A (Added).
+
+To inspect changes, click the file in the Source Control panel. VS Code
+opens a comparison showing what changed.
+
+To discard changes, use the discard/revert option (often shown as a
+curved arrow) beside the file. Be careful: discarding changes can
+permanently remove edits that have not been committed. Review the
+changes before discarding them.
+
+4. PUBLISH YOUR BRANCH TO GITHUB
+
+After making your first commit: 1. Create a repository on GitHub, or use
+the Publish Branch option in VS Code. 2. If creating the repository on
+GitHub first, copy its HTTPS repository URL. 3. Connect your local
+repository to that remote repository if necessary. 4. Click “Publish
+Branch” in VS Code, or push from the terminal.
+
+The terminal equivalent is: git push -u origin main
+
+The first push with -u sets the upstream branch. Later pushes can
+usually use: git push
+
+After publishing, VS Code may show a cloud/repository icon or repository
+link. Use it to open the GitHub repository and view your uploaded files.
+
+IMPORTANT: If you create the GitHub repository yourself before pushing,
+make it empty: do not initialize it with a README, .gitignore, or
+license if your local project already has commits. This avoids
+unrelated-history problems.
+
+5. ADD AND UPLOAD MORE FILES
+
+1.  Create or edit files in your project folder.
+2.  Open Source Control.
+3.  New files appear as U (Untracked); changed tracked files appear as M
+    (Modified).
+4.  Click + to stage the files you want to include.
+5.  Enter a commit message.
+6.  Click Commit.
+7.  Click Sync Changes or Push to upload your new commit to GitHub.
+
+Staging prepares selected changes for a commit. Committing saves them
+locally. Pushing uploads committed changes to GitHub.
+
+6. VIEW YOUR COMMIT HISTORY
+
+Use this command in the VS Code terminal: git log –oneline
+
+It displays the commit history in a compact format. Each commit has a
+unique short hash, for example: c912d7b Create initial project 2a34bc1
+Add login page 7f81d20 Update styles
+
+The hash identifies a particular commit. Your actual hashes and messages
+will be different.
+
+7. VIEW AN OLDER VERSION OF YOUR PROJECT
+
+To temporarily view the files exactly as they were at a particular
+commit: git switch –detach COMMIT_HASH
+
+Replace COMMIT_HASH with the hash of the commit you want to inspect.
+
+This puts Git in a detached HEAD state. You can inspect or run the old
+version, but you are not working on a normal branch.
+
+To return to your main branch: git switch main
+
+Before switching, commit or safely store any uncommitted work. Git may
+prevent switching if local changes would be overwritten.
+
+8. CREATE A BRANCH FROM AN OLDER COMMIT
+
+To create a new branch starting from a particular commit: git switch -c
+first-version COMMIT_HASH
+
+In this example, “first-version” is the new branch name. You can choose
+another name. This creates and switches to the new branch.
+
+A branch lets you work on a separate line of development without
+changing the main branch. The branches can later be merged.
+
+9. UNDERSTAND GIT REVERT
+
+To reverse the changes introduced by a particular commit while keeping
+the project history, use: git revert COMMIT_HASH
+
+Git creates a NEW commit that applies the inverse of the selected
+commit. It does not erase the selected commit or delete all later
+commits.
+
+Use revert when you want to undo a change safely while preserving shared
+history.
+
+Avoid using “git reset –hard” unless you understand its consequences. It
+moves the current branch to another commit and discards uncommitted
+changes. It can also make commits disappear from the current branch
+history.
+
+10. IGNORE FILES WITH .gitignore
+
+Sometimes you do not want certain files uploaded to GitHub. Examples
+include temporary files, build output, local environment files, or
+secret configuration.
+
+In VS Code, you can right-click a file in the Source Control panel and
+choose the option to add it to .gitignore, if available.
+
+You can also create a file named: .gitignore
+
+Add file names or patterns to it, for example: .env pycache/ *.log
+node_modules/
+
+Save the file, then stage and commit .gitignore.
+
+IMPORTANT: .gitignore prevents Git from tracking new, untracked matching
+files. It does not automatically stop tracking a file that was already
+committed. If a file is already tracked, you must remove it from Git’s
+index (without deleting your local copy) before the ignore rule takes
+effect.
+
+Never upload passwords, API keys, tokens, or other secrets to GitHub.
+
+11. CLONE A GITHUB REPOSITORY
+
+Cloning downloads a copy of a remote repository to your computer.
+
+1.  Open the GitHub repository.
+2.  Click the green “Code” button.
+3.  Copy the HTTPS repository URL.
+4.  Open VS Code and its terminal.
+5.  Move to the parent folder where you want the project folder to be
+    created.
+6.  Run: git clone REPOSITORY_URL
+
+Replace REPOSITORY_URL with the URL you copied.
+
+For example: git clone https://github.com/username/project-name.git
+
+Git creates a new folder containing the repository files and commit
+history. Open that new folder in VS Code.
+
+12. GET THE LATEST CHANGES FROM GITHUB
+
+If someone else has pushed new commits to the remote repository, update
+your local copy.
+
+In VS Code, use the Source Control “…” menu and choose Pull, or use: git
+pull
+
+The Sync Changes button can both pull remote changes and push your local
+commits. The down-arrow indicator commonly represents incoming changes,
+while the up-arrow indicator represents outgoing commits. Exact icons
+can vary by VS Code version.
+
+If Git reports a merge conflict, resolve the conflicting files before
+continuing.
+
+13. CREATE AND PUBLISH A NEW BRANCH
+
+In VS Code: 1. Open the Source Control panel. 2. Click the current
+branch name (for example, main) in the status bar. 3. Choose “Create new
+branch”. 4. Enter a branch name, such as: feature-login 5. Make and
+commit your changes while this branch is selected. 6. Click “Publish
+Branch” to upload the branch to GitHub.
+
+You can also use the terminal: git switch -c feature-login git push -u
+origin feature-login
+
+Changes committed on this branch stay on this branch until you merge
+them into another branch. The main branch is not automatically changed.
+
+This is useful when two or more people are working on the same project.
+Each person can work on a separate branch, then combine completed work
+through a pull request.
+
+14. MERGE A FEATURE BRANCH USING A PULL REQUEST
+
+When a feature is complete and ready to be included in main:
+
+1.  Push the feature branch to GitHub.
+2.  Open the repository on GitHub.
+3.  GitHub may show a “Compare & pull request” button.
+4.  Click it.
+5.  Check that the base branch is main and the compare branch is your
+    feature branch.
+6.  Review the changes and create the pull request.
+7.  Review the pull request, resolve any conflicts if needed, and merge
+    it.
+8.  After merging, the feature changes become part of main.
+
+A pull request (PR) is a request to review and merge changes from one
+branch into another. It does not automatically delete the feature
+branch.
+
+After merging, GitHub may offer a button to delete the feature branch.
+Deleting the branch does not delete the merged changes from main. Keep
+the branch if you still need it.
+
+15. DEPLOY A WEBSITE WITH NETLIFY
+
+You can deploy many websites directly from a GitHub repository using
+Netlify.
+
+General steps: 1. Push your website code to GitHub. 2. Sign in to
+Netlify. 3. Choose the option to add/import a project from an existing
+Git repository. 4. Connect GitHub and authorize access to the
+repository. 5. Select your repository. 6. Configure the build command
+and publish/output directory required by your framework or project. 7.
+Start the deployment.
+
+Netlify builds and publishes the website. When you push later changes to
+the connected branch, Netlify can automatically build and deploy the
+updated site.
+
+The exact build command and output folder depend on the tools used by
+your website. Check your framework’s deployment instructions.
+
+16. USEFUL GIT COMMANDS - QUICK REFERENCE
+
+Check repository status: git status
+
+Show commit history: git log –oneline
+
+Show configured remote repositories: git remote -v
+
+Stage all changes: git add .
+
+Stage one file: git add FILE_NAME
+
+Commit staged changes: git commit -m “Describe your changes”
+
+Upload commits: git push
+
+Download and merge remote changes: git pull
+
+Create and switch to a new branch: git switch -c BRANCH_NAME
+
+Switch to an existing branch: git switch main
+
+Temporarily view a particular commit: git switch –detach COMMIT_HASH
+
+Create a branch from a particular commit: git switch -c BRANCH_NAME
+COMMIT_HASH
+
+Reverse a commit with a new commit: git revert COMMIT_HASH
+
+Clone a repository: git clone REPOSITORY_URL
+
+17. COMMON GITHUB AUTHENTICATION ERROR: HTTP 403
+
+An error such as: Permission to OWNER/REPOSITORY.git denied to
+WRONG_ACCOUNT The requested URL returned error: 403
+
+often means Git is authenticated to GitHub as an account that does not
+have permission to push to the repository.
+
+To troubleshoot: 1. Check which GitHub account owns the repository and
+which account is signed in through VS Code. 2. Sign out of the incorrect
+GitHub account in VS Code, then sign in with the account that has
+permission. 3. On Windows, open Credential Manager. 4. Open Windows
+Credentials. 5. Look for GitHub-related credentials, such as github.com
+or git:https://github.com. 6. Remove only the outdated or incorrect
+GitHub credential. 7. Retry the push and authenticate with the correct
+account: git push
+
+Do not delete unrelated Windows credentials. You must have write access
+to the GitHub repository to push to it.
+
+FINAL TIPS
+
+-   A commit is a saved snapshot in your local Git history.
+-   A push uploads local commits to GitHub.
+-   A pull downloads and integrates remote changes.
+-   A branch is a separate line of development.
+-   A pull request is used to review and merge branch changes.
+-   A clone downloads a repository and its history.
+-   .gitignore tells Git which untracked files or patterns to ignore.
+-   GitHub stores your remote repository; Git tracks the project
+    history.
+
+Make small, meaningful commits and write clear commit messages. Before
+running commands that discard changes or rewrite history, make sure your
+work is backed up.

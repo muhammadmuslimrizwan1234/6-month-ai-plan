@@ -1,0 +1,25 @@
+FIRST INITIALIZE THE REPOSITORY BY CLICKING THE SOURCE CONTROL BUTTON IN VS CODE THEN INITIALIZE REPOSITORY
+AFTER THAT SECOND STEP STAGING THE FILE OR FOLDER YOU WANT TO STAGE JUST CLICK + BUTTON AT THE RIGHT OF THAT FILE
+THEN ADD COMMIT NAME THAT COMMIT
+NOW IF YOU DO CHANGES YOU HAVE TWO OPTIONS EITHER TO CLICK + BUTTON TO ADD THESE CHANGES OR ROUND ARROW TO DISCARD THE NEW CHANGES YOU ALSO CAN SEE THE CHANGES BY CLICKING THE FILE
+LAST PUBLISH BRANCH AT THIS STEP CODE IS UPLOADED TO GITHUB
+if any error of not allowed etc occurs just delete the credentials from window credentials
+
+now after publish you see cloud type icon after the file name from here you can go to GitHub and see your code
+after that when you add new file you see U means untracked and if make any changes shows M means Modified now when you click plus button the U changes to A means Added or staged
+
+git log --oneline command to see all commit
+git switch --detach hash here the hash is the hash number which shows on commit so by this the code of that specific commits open
+git switch main return to original code again
+git switch -c first-version c912d7b this will create new branch of the commit version here first-version is the name of branch you name it whatever you want
+git revert <commit-hash> this will delete the after version and back to the given hash version so only when you want to go back
+
+you can live website on netlify directly from git
+
+git ignore what you want to do the file you don't want to upload to GitHub just press right click on it while on source control panel and add this file to git ignore its automatically create git ignore file and add that file name in it
+
+now how to clone just in the folder where you want to clone use command git clone repository address now the code pulled here now if you want to get synced the changes if any changes happens in the repository just click down arrow button and then click button sync changes button now the updated code comes .
+
+now how to create the branch just go to source control panel click main here you find add new branch you can add new branch now any changes made in this branch will remains in this branch so for example 2 person working on same code just use the same starting code just add branch and now all changes will occurs in this branch also once you create branch after clicking publish branch this branch will show in GitHub
+
+now once the feature is completed and you want to add into main branch what you want to do just go to that branch in GitHub you see a button named compare and pull request now you can pull It and later if you want to delete that feature you can delete that pull branch 
