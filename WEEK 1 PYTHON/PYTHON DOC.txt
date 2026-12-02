@@ -4,3 +4,8 @@ SET IS MUTUABLE BUT CANT HAVE ANY SEQUENCE ALSO DONT HAVE ANY DUPLICATE VALUE {}
 DICTIONARY IS MUTUABLE KEY VALUE PAIR
 
 FOR OFFICIAL HELP JUST WRITE HELP() INSIDE PYTHON APP AND THEN TOPICS TO SEE ALL TOPICS AND THEN NAME OF TOPICS
+
+for download package pip install numpy
+
+In array we have 2 copy one shallow in which both array are locating to same memory and change in one change other
+second is deep copy in which they locate to different location so change in one not change other
